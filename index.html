@@ -109,7 +109,7 @@
             border: 1px solid rgba(242, 211, 153, 0.35);
             padding: 5px 14px;
             border-radius: 999px;
-            transform: translateY(-18px);
+            transform: translateY(-25px);
         }
 
         .call-caller {
@@ -117,14 +117,14 @@
             font-size: clamp(38px, 6vw, 65px);
             font-weight: 400;
             color: #fff8ee;
-            transform: translateY(-12px);
+            transform: translateY(-20px);
         }
 
         .call-sub {
             margin: 0;
             font-size: 14px;
             color: rgba(253, 248, 242, 0.78);
-            transform: translateY(-6px);
+            transform: translateY(-20px);
         }
 
         .call-avatar-wrap {
@@ -216,7 +216,7 @@
             flex-direction: column;
             align-items: center;
             gap: 14px;
-            transform: translateY(10px);
+            transform: translateY(20px);
         }
 
         .accept-call-btn {
@@ -239,25 +239,6 @@
 
         .accept-call-btn:active {
             transform: scale(0.94);
-        }
-
-        @media (max-height: 820px) and (orientation: landscape) {
-            .scene-call {
-                padding-top: 28px;
-                padding-bottom: calc(84px + env(safe-area-inset-bottom));
-                gap: 24px;
-            }
-
-            .call-avatar-wrap {
-                width: 132px;
-                height: 132px;
-            }
-
-            .call-phone-emoji {
-                width: 98px;
-                height: 98px;
-                font-size: 46px;
-            }
         }
 
         /* ================= SCENE 1: LOCK ================= */
@@ -798,6 +779,13 @@
             flex-direction: column;
             align-items: center;
             gap: 30px;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .polaroid-app.leaving {
+            opacity: 0;
+            transform: translateY(-16px) scale(0.98);
+            pointer-events: none;
         }
 
         .polaroid-header {
@@ -830,11 +818,11 @@
             opacity: 0;
             pointer-events: none;
             z-index: 320;
-            transition: opacity 0.22s ease;
+            transition: opacity 0.16s ease;
         }
 
         .polaroid-flash.active {
-            opacity: 0.96;
+            opacity: 0.95;
             transition: none;
         }
 
@@ -1034,8 +1022,8 @@
             border-radius: 3px;
             overflow: hidden;
             background: #f5f5f5;
-            filter: blur(5px) brightness(0.9) saturate(0.7);
-            transition: filter 1.85s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: blur(3px) brightness(0.92) saturate(0.75);
+            transition: filter 1.6s ease-out;
         }
 
         .polaroid-photo.developed {
@@ -1049,11 +1037,10 @@
             display: block;
         }
 
-        /* ทรานซิชั่นโพรารอยด์เด้งขึ้นมา ล้างเบลอ แล้วค่อยๆ เฟดซ้อนเข้าหน้าเค้กแบบสมูท */
         .hero-reveal {
             position: fixed;
             inset: 0;
-            background: rgba(8, 10, 18, 0.82);
+            background: rgba(8, 10, 18, 0.78);
             backdrop-filter: blur(8px);
             display: none;
             align-items: center;
@@ -1061,7 +1048,7 @@
             padding: 24px;
             z-index: 260;
             opacity: 0;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.65s ease;
         }
 
         .hero-reveal.open {
@@ -1069,26 +1056,25 @@
             opacity: 1;
         }
 
-        .hero-reveal.closing {
+        .hero-reveal.fade-out {
             opacity: 0;
-            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hero-polaroid {
             width: min(350px, 86vw);
             padding: 16px 16px 56px;
-            transform: translateY(58px) scale(0.92) rotate(0deg);
+            transform: translateY(26px) scale(0.78);
             opacity: 0;
-            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
         }
 
         .hero-reveal.open .hero-polaroid {
-            transform: translateY(0) scale(1) rotate(-1.5deg);
+            transform: translateY(0) scale(1);
             opacity: 1;
         }
 
-        .hero-reveal.closing .hero-polaroid {
-            transform: translateY(-10px) scale(0.985) rotate(-1.5deg);
+        .hero-reveal.fade-out .hero-polaroid {
+            transform: translateY(-22px) scale(0.95);
             opacity: 0;
         }
 
@@ -1104,12 +1090,33 @@
             z-index: 280;
             opacity: 0;
             overflow-y: auto;
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.75s ease;
         }
 
         .cake-scene.open {
             display: flex;
             opacity: 1;
+        }
+
+        .cake-scene.leaving {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cake-scene.open .cake-layout {
+            animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .confetti-canvas {
@@ -1273,184 +1280,168 @@
             border-color: #f2d399;
         }
 
-        /* ================= SCENE 4: ENVELOPE ================= */
+        /* ================= SCENE 4: ENVELOPE (MATCHING VIDEO 2) ================= */
         .scene-envelope {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 22px;
+            gap: 18px;
             padding: 24px;
+            background: radial-gradient(circle at 50% 25%, #162238 0%, #0b1220 75%);
             perspective: 1400px;
         }
 
-        .env-heading {
-            margin: 0;
-            font-size: clamp(36px, 6vw, 54px);
-            font-weight: 400;
-            color: #f2d399;
-            transition: opacity 0.25s ease;
-        }
-
         .env-hint {
-            font-size: 14px;
-            color: rgba(253, 248, 242, 0.84);
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(253, 248, 242, 0.92);
             text-align: center;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
-        .env-heading.hide,
         .env-hint.hide {
             opacity: 0;
+            transform: translateY(-8px);
             pointer-events: none;
         }
 
         .envelope-wrap {
             position: relative;
-            width: min(420px, 92vw);
-            height: 295px;
-            margin-top: 86px;
-            overflow: hidden;
-            border-radius: 16px;
+            width: min(440px, 92vw);
+            height: 290px;
+            margin-top: 48px;
             transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .envelope-wrap.is-open {
-            overflow: visible;
-            transform: translateY(68px);
+            transform: translateY(72px);
         }
 
         .env-back {
             position: absolute;
             inset: 0;
             border-radius: 16px;
-            background: radial-gradient(circle at 50% 35%, #6e1c30, #3d0c19 85%);
+            background:
+                radial-gradient(rgba(255, 220, 228, 0.14) 1px, transparent 1px),
+                linear-gradient(165deg, #6e162a 0%, #480a19 100%);
+            background-size: 12px 12px, 100% 100%;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
             z-index: 1;
         }
 
-        /* กระดาษอยู่ในซองมิดชิด -> หลังฝาเปิดค่อยเลื่อนขึ้นมาแค่ขอบบน -> กดแล้วค่อยชูเต็มแผ่น */
         .letter {
             position: absolute;
             left: 22px;
             right: 22px;
-            top: 38px;
-            height: 170px;
+            top: 22px;
+            height: 235px;
             border-radius: 12px 12px 6px 6px;
             background: #fbf5ec;
             color: #2b1d22;
-            padding: 18px 22px;
-            z-index: 2;
+            padding: 20px 22px 18px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+            z-index: 3;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
             overflow: hidden;
-            opacity: 0;
-            transform: translateY(96px);
-            transition:
-                transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.25s ease;
-        }
-
-        .letter-title {
-            margin: 0 0 8px;
-            font-size: 18px;
-            font-weight: 800;
-            color: #6e1c30;
-        }
-
-        .letter-text {
-            font-size: 13.5px;
-            line-height: 1.65;
-            color: #3a2a30;
-            white-space: pre-line;
-            mask-image: linear-gradient(to bottom, #000 18%, transparent 72%);
-            -webkit-mask-image: linear-gradient(to bottom, #000 18%, transparent 72%);
-        }
-
-        .letter-sign {
-            margin-top: auto;
-            font-size: 13px;
-            font-weight: 700;
-            color: #6e1c30;
-            text-align: right;
-            opacity: 0;
+            transform: translateY(0);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .envelope-wrap.is-open .letter {
             cursor: pointer;
-            opacity: 1;
-            z-index: 3;
-            transform: translateY(-68px);
-            box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.22);
-            transition:
-                transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
-                opacity 0.2s ease 0.45s;
+            transform: translateY(-132px);
+            height: 255px;
+            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+                height 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
         }
 
-        .env-front {
+        .letter-title {
+            margin: 0 0 8px;
+            font-size: 19px;
+            font-weight: 800;
+            color: #6e162a;
+        }
+
+        .letter-text {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #3a2a30;
+            white-space: pre-line;
+        }
+
+        .letter-sign {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #6e162a;
+            text-align: right;
+        }
+
+        .env-pocket {
             position: absolute;
             inset: 0;
             border-radius: 16px;
             overflow: hidden;
-            z-index: 4;
+            z-index: 5;
             pointer-events: none;
-            background: #541222;
-            clip-path: polygon(0 0, 50% 54%, 0 100%);
         }
 
-        .env-front::after {
+        .env-pocket::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: #4b101e;
-            clip-path: polygon(100% 0, 50% 54%, 100% 100%);
-        }
-
-        .env-bottom {
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            background: #611528;
-            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-            z-index: 5;
-            pointer-events: none;
+            background:
+                radial-gradient(rgba(255, 220, 228, 0.12) 1px, transparent 1px),
+                linear-gradient(180deg, #7c1b32 0%, #560d1e 100%);
+            background-size: 12px 12px, 100% 100%;
+            clip-path: polygon(0 100%, 0 0, 50% 56%, 100% 0, 100% 100%);
         }
 
         .env-flap {
             position: absolute;
             inset: 0;
             border-radius: 16px;
-            background: #771f35;
-            clip-path: polygon(0 0, 100% 0, 50% 56%);
+            overflow: hidden;
+            background:
+                radial-gradient(rgba(255, 220, 228, 0.14) 1px, transparent 1px),
+                linear-gradient(180deg, #8e223b 0%, #631124 100%);
+            background-size: 12px 12px, 100% 100%;
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
             transform-origin: top center;
             z-index: 7;
             pointer-events: none;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+            transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
         }
 
         .envelope-wrap.is-open .env-flap {
             transform: rotateX(180deg);
-            z-index: 1;
+            z-index: 2;
         }
 
         .wax-seal {
             position: absolute;
             left: 50%;
-            top: 55%;
+            top: 57%;
             transform: translate(-50%, -50%);
-            width: 74px;
-            height: 74px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
-            border: none;
-            background: radial-gradient(circle at 32% 28%, #f2d399, #b8873b 78%);
-            color: #5c3810;
+            border: 3px solid rgba(255, 236, 190, 0.45);
+            background: radial-gradient(circle at 32% 28%, #f4d69c, #b58235 80%);
+            color: #5c340e;
             font-size: 26px;
             cursor: pointer;
-            z-index: 8;
-            transition: opacity 0.25s ease;
+            z-index: 9;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
         .envelope-wrap.is-open .wax-seal {
             opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
             pointer-events: none;
         }
 
@@ -1464,13 +1455,27 @@
             justify-content: center;
             padding: 20px;
             z-index: 340;
-            opacity: 0;
-            transition: opacity 0.28s ease;
+            transition: opacity 0.35s ease;
         }
 
         .letter-modal.open {
             display: flex;
-            opacity: 1;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .letter-modal.leaving {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         .letter-sheet {
@@ -1482,14 +1487,19 @@
             background: #fbf5ec;
             color: #2b1d22;
             padding: 28px 26px 24px;
-            transform: translateY(28px) scale(0.95);
-            opacity: 0;
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            animation: popSheet 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .letter-modal.open .letter-sheet {
-            transform: translateY(0) scale(1);
-            opacity: 1;
+        @keyframes popSheet {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .sheet-close {
@@ -1551,6 +1561,17 @@
             .cake-layout {
                 grid-template-columns: 1fr;
                 gap: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope-wrap {
+                height: 265px;
+            }
+
+            .envelope-wrap.is-open .letter {
+                transform: translateY(-118px);
+                height: 235px;
             }
         }
     </style>
@@ -1718,9 +1739,8 @@
         <input type="file" id="fallbackInput" accept="image/*" capture="environment" style="display:none" />
     </section>
 
-    <!-- SCENE 4: ENVELOPE -->
+    <!-- SCENE 4: ENVELOPE (MATCHING VIDEO 2) -->
     <section class="scene scene-envelope" data-scene="envelope" id="envelopeScene">
-        <h1 class="env-heading en-script" id="envHeading">Sealed With Love</h1>
         <div class="env-hint" id="envHintText">แตะที่ตราครั่งทองเพื่อเปิดจดหมาย 💌</div>
         <div class="envelope-wrap" id="envelopeWrap">
             <div class="env-back"></div>
@@ -1734,10 +1754,9 @@
                 </div>
                 <div class="letter-sign">— จาก ฝ้าย 💖</div>
             </article>
-            <div class="env-front"></div>
-            <div class="env-bottom"></div>
+            <div class="env-pocket"></div>
             <div class="env-flap"></div>
-            <button type="button" class="wax-seal" id="waxSeal">♥</button>
+            <button type="button" class="wax-seal" id="waxSeal" aria-label="เปิดจดหมาย">♥</button>
         </div>
 
         <div class="letter-modal" id="letterModal">
@@ -1779,10 +1798,14 @@
         /* ================= SCENE CONTROLLER ================= */
         let stopPolaroidCameraFn = null;
         let startPolaroidCameraFn = null;
+        let clearConfettiFn = null;
 
         function showScene(name) {
             if (name !== "polaroid" && typeof stopPolaroidCameraFn === "function") {
                 stopPolaroidCameraFn();
+            }
+            if (name !== "polaroid" && typeof clearConfettiFn === "function") {
+                clearConfettiFn();
             }
             bgmToggleBtn.classList.toggle("is-hidden-on-call", name === "call");
             document.querySelectorAll(".scene").forEach((el) => {
@@ -2059,6 +2082,7 @@
                 "tone-cool": "contrast(0.98) saturate(0.88) hue-rotate(10deg) brightness(1.03)"
             };
 
+            const polaroidApp = document.getElementById("polaroidApp");
             const videoFeed = document.getElementById("videoFeed");
             const camFallback = document.getElementById("camFallback");
             const statusNote = document.getElementById("camStatusNote");
@@ -2083,6 +2107,16 @@
 
             let currentStream = null, facingMode = "user", currentTone = "tone-warm", cameraReady = false, shotTaken = false, blown = false;
             let particles = [], rafId = null;
+
+            function clearConfetti() {
+                particles = [];
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+            clearConfettiFn = clearConfetti;
 
             function stopCamera() {
                 if (currentStream) { currentStream.getTracks().forEach((t) => t.stop()); currentStream = null; }
@@ -2151,35 +2185,34 @@
                 if (shotTaken) return;
                 shotTaken = true;
                 shutterBtn.disabled = true;
+                shutterBtn.textContent = "ถ่ายแล้ว 1/1";
                 counterBadge.textContent = "ถ่ายแล้ว 1 / 1 ใบ";
+                stopCamera();
 
                 flash.classList.add("active");
-                setTimeout(() => {
-                    flash.classList.remove("active");
-                    stopCamera();
-                }, 180);
+                setTimeout(() => flash.classList.remove("active"), 140);
 
                 savedPhoto.innerHTML = `<img src="${payload.photoUrl}" alt="Polaroid" />`;
                 savePolaroidBtn.href = payload.sheetUrl;
 
                 heroPhoto.classList.remove("developed");
                 heroPhoto.innerHTML = `<img src="${payload.photoUrl}" alt="Polaroid" />`;
-
-                heroReveal.classList.remove("closing");
+                heroReveal.classList.remove("fade-out");
                 heroReveal.classList.add("open");
 
                 requestAnimationFrame(() => {
-                    requestAnimationFrame(() => heroPhoto.classList.add("developed"));
+                    setTimeout(() => heroPhoto.classList.add("developed"), 140);
                 });
 
                 setTimeout(() => {
-                    cakeScene.classList.add("open");
-                    heroReveal.classList.add("closing");
-                }, 2750);
+                    heroReveal.classList.add("fade-out");
+                    polaroidApp.classList.add("leaving");
 
-                setTimeout(() => {
-                    heroReveal.classList.remove("open", "closing");
-                }, 3500);
+                    setTimeout(() => {
+                        heroReveal.classList.remove("open", "fade-out");
+                        cakeScene.classList.add("open");
+                    }, 650);
+                }, 2350);
             }
 
             shutterBtn.addEventListener("click", () => {
@@ -2201,6 +2234,7 @@
             retryCamBtn.addEventListener("click", startCamera);
 
             function launchConfetti() {
+                clearConfetti();
                 confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
                 const colors = ["#f2d399", "#ff9ebb", "#b7d7ff", "#fff7ea", "#ffd166"];
                 const r = cakeEl.getBoundingClientRect();
@@ -2213,12 +2247,20 @@
                     confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
                     particles = particles.filter((p) => {
                         p.life++; p.vy += 0.2; p.x += p.vx; p.y += p.vy;
-                        confettiCtx.fillStyle = p.c; confettiCtx.fillRect(p.x, p.y, p.w, p.h);
+                        const alpha = Math.max(0, 1 - p.life / p.max);
+                        confettiCtx.globalAlpha = alpha;
+                        confettiCtx.fillStyle = p.c;
+                        confettiCtx.fillRect(p.x, p.y, p.w, p.h);
                         return p.life < p.max;
                     });
-                    if (particles.length) rafId = requestAnimationFrame(tick); else rafId = null;
+                    confettiCtx.globalAlpha = 1;
+                    if (particles.length) rafId = requestAnimationFrame(tick);
+                    else {
+                        rafId = null;
+                        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    }
                 };
-                if (!rafId) rafId = requestAnimationFrame(tick);
+                rafId = requestAnimationFrame(tick);
             }
 
             cueBtn.addEventListener("click", () => {
@@ -2227,17 +2269,20 @@
             });
 
             toEnvelopeBtn.addEventListener("click", () => {
-                cakeScene.classList.remove("open");
-                showScene("envelope");
+                clearConfetti();
+                cakeScene.classList.add("leaving");
+                setTimeout(() => {
+                    cakeScene.classList.remove("open", "leaving");
+                    showScene("envelope");
+                }, 420);
             });
         })();
 
-        /* ================= ENVELOPE LOGIC ================= */
+        /* ================= ENVELOPE LOGIC (MATCHING VIDEO 2) ================= */
         (() => {
             const envelopeWrap = document.getElementById("envelopeWrap");
             const letterEl = document.getElementById("letterEl");
             const waxSeal = document.getElementById("waxSeal");
-            const envHeading = document.getElementById("envHeading");
             const envHintText = document.getElementById("envHintText");
             const letterModal = document.getElementById("letterModal");
             const sheetText = document.getElementById("sheetText");
@@ -2245,26 +2290,28 @@
             const restartBtn = document.getElementById("restartBtn");
 
             let opened = false;
+
             waxSeal.addEventListener("click", () => {
+                if (opened) return;
                 opened = true;
                 envelopeWrap.classList.add("is-open");
-                envHeading.classList.add("hide");
                 envHintText.classList.add("hide");
             });
+
             letterEl.addEventListener("click", () => {
                 if (!opened) return;
                 sheetText.textContent = letterEl.querySelector(".letter-text").textContent.trim();
                 letterModal.classList.add("open");
             });
+
             sheetClose.addEventListener("click", () => letterModal.classList.remove("open"));
+
             restartBtn.addEventListener("click", () => {
-                letterModal.classList.remove("open");
-                envelopeWrap.classList.remove("is-open");
-                envHeading.classList.remove("hide");
-                envHintText.classList.remove("hide");
-                opened = false;
-                window.dispatchEvent(new Event("bday:reset-call"));
-                showScene("call");
+                letterModal.classList.add("leaving");
+                setTimeout(() => {
+                    letterModal.classList.remove("open", "leaving");
+                    showScene("lock");
+                }, 300);
             });
         })();
     </script>
