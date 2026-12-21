@@ -100,7 +100,7 @@
         }
 
         .call-badge {
-            font-size: 12px;
+            font-size: 16px;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #f2d399;
@@ -112,7 +112,7 @@
 
         .call-caller {
             margin: 10px 0 0;
-            font-size: clamp(38px, 6vw, 58px);
+            font-size: clamp(38px, 6vw, 65px);
             font-weight: 400;
             color: #fff8ee;
         }
@@ -1243,6 +1243,21 @@
             perspective: 1400px;
         }
 
+        .env-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .env-heading {
+            margin: 0;
+            font-size: clamp(36px, 6vw, 54px);
+            font-weight: 400;
+            color: #f2d399;
+        }
+
         .env-hint {
             font-size: 14px;
             color: rgba(253, 248, 242, 0.84);
@@ -1381,113 +1396,6 @@
             pointer-events: none;
         }
 
-
-        .letter {
-            position: absolute;
-            left: 22px;
-            right: 22px;
-            top: 24px;
-            height: 235px;
-            border-radius: 12px 12px 6px 6px;
-            background: #fbf5ec;
-            color: #2b1d22;
-            padding: 20px 22px 18px;
-            z-index: 3;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1) 0s;
-        }
-
-        .envelope-wrap.is-open .letter {
-            cursor: pointer;
-            transform: translateY(-138px);
-            height: 265px;
-            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.42s, height 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
-        }
-
-        .letter-title {
-            margin: 0 0 8px;
-            font-size: 18px;
-            font-weight: 800;
-            color: #6e1c30;
-        }
-
-        .letter-text {
-            font-size: 14px;
-            line-height: 1.65;
-            color: #3a2a30;
-            white-space: pre-line;
-        }
-
-        .letter-sign {
-            margin-top: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            color: #6e1c30;
-            text-align: right;
-        }
-
-        .env-front {
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            overflow: hidden;
-            z-index: 5;
-            pointer-events: none;
-            background: #541222;
-            clip-path: polygon(0 0, 50% 53%, 0 100%, 100% 100%, 100% 0, 50% 53%);
-        }
-
-        .env-bottom {
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            background: #611528;
-            clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-            z-index: 6;
-            pointer-events: none;
-        }
-
-        .env-flap {
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            background: #771f35;
-            clip-path: polygon(0 0, 100% 0, 50% 56%);
-            transform-origin: top center;
-            z-index: 8;
-            pointer-events: none;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-        }
-
-        .envelope-wrap.is-open .env-flap {
-            transform: rotateX(180deg);
-            z-index: 2;
-        }
-
-        .wax-seal {
-            position: absolute;
-            left: 50%;
-            top: 55%;
-            transform: translate(-50%, -50%);
-            width: 74px;
-            height: 74px;
-            border-radius: 50%;
-            border: none;
-            background: radial-gradient(circle at 32% 28%, #f2d399, #b8873b 78%);
-            color: #5c3810;
-            font-size: 26px;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .envelope-wrap.is-open .wax-seal {
-            opacity: 0;
-            pointer-events: none;
-        }
-
         .letter-modal {
             position: fixed;
             inset: 0;
@@ -1588,7 +1496,7 @@
         <div class="call-top">
             <span class="call-badge">Incoming Surprise Call</span>
             <h1 class="call-caller en-script">Fai Calling...</h1>
-            <p class="call-sub">สายพิเศษวันเกิดยอ (22 ธันวาคม) 🎂</p>
+            <!-- <p class="call-sub"></p> -->
         </div>
 
         <div class="call-avatar-wrap" aria-hidden="true">
@@ -1599,7 +1507,7 @@
 
         <div class="call-actions">
             <button type="button" class="accept-call-btn" id="acceptCallBtn" aria-label="รับสาย">📲</button>
-            <span class="accept-label">กดรับสายเพื่อเริ่มเพลง</span>
+            <!-- <span class="accept-label">กดรับสายเพื่อเริ่มเพลง</span> -->
         </div>
     </section>
 
@@ -1744,6 +1652,7 @@
 
     <!-- SCENE 4: ENVELOPE -->
     <section class="scene scene-envelope" data-scene="envelope" id="envelopeScene">
+        <h1 class="env-heading en-script">Sealed With Love</h1>
         <div class="env-hint" id="envHintText">แตะที่ตราครั่งทองเพื่อเปิดจดหมาย 💌</div>
         <div class="envelope-wrap" id="envelopeWrap">
             <div class="env-back"></div>
